@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>عبدالرحمن — مطوِّر ومصمم واجهات</title>
+  <meta name="description" content="موقع شخصي احترافي لعرض الأعمال، السيرة، ومعلومات التواصل." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; /* dark slate */
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent1: linear-gradient(135deg,#7c3aed 0%,#06b6d4 100%);
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --primary: #7c3aed;
+      --glass-border: rgba(255,255,255,0.06);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family:'Cairo',system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.08), transparent),
+                  radial-gradient(900px 400px at 90% 90%, rgba(6,182,212,0.04), transparent),
+                  var(--bg);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.55;
+      padding:24px;
+    }
+
+    /* Container */
+    .container{max-width:1100px;margin:0 auto;}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:12px;background:var(--accent1);display:grid;place-items:center;font-weight:900;color:white;box-shadow:0 6px 18px rgba(7,12,20,0.6)}
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px}
+    nav a.active, nav a:hover{color:white;background:var(--glass)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center;margin:28px 0}
+    .hero-left h1{font-size:34px;margin:0 0 8px}
+    .hero-left p{color:var(--muted);margin:0 0 18px}
+    .cta-row{display:flex;gap:12px}
+    .btn{background:linear-gradient(90deg,#7c3aed,#06b6d4);border:none;padding:12px 18px;border-radius:10px;color:white;cursor:pointer;font-weight:600}
+    .btn.ghost{background:transparent;border:1px solid var(--glass-border);color:var(--muted)}
+
+    /* Card */
+    .profile-card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:18px;border-radius:14px;border:1px solid var(--glass-border);box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+    .avatar{width:96px;height:96px;border-radius:18px;overflow:hidden;display:block}
+    .avatar img{width:100%;height:100%;object-fit:cover}
+    .name{font-weight:700;font-size:18px;margin-top:8px}
+    .role{color:var(--muted);font-size:14px}
+
+    /* Sections */
+    section{margin:28px 0}
+    .section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .section-title h2{margin:0;font-size:18px}
+    .grid{display:grid;gap:12px}
+
+    /* Projects */
+    .projects{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+    .proj{background:var(--card);padding:14px;border-radius:12px;border:1px solid var(--glass-border);display:flex;flex-direction:column;gap:10px}
+    .proj img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+    .proj .meta{display:flex;justify-content:space-between;align-items:center}
+    .tags{display:flex;gap:8px;flex-wrap:wrap}
+    .tag{font-size:12px;padding:6px 8px;border-radius:8px;background:var(--glass-2);color:var(--muted)}
+
+    /* Skills */
+    .skills{display:flex;gap:10px;flex-wrap:wrap}
+    .skill{background:linear-gradient(90deg,rgba(255,255,255,0.02),transparent);padding:10px 12px;border-radius:999px;border:1px solid var(--glass-border);font-weight:600}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 360px;gap:18px}
+    .form input,.form textarea{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    .form .send{margin-top:8px}
+
+    /* Footer */
+    footer{padding:18px 0;color:var(--muted);font-size:14px;border-top:1px solid rgba(255,255,255,0.02);margin-top:28px}
+
+    /* Responsive */
+    @media (max-width:920px){
+      .hero{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+    }
+
+    /* small animations */
+    .fade-up{opacity:0;transform:translateY(8px);animation:fadeUp .6s ease forwards}
+    @keyframes fadeUp{to{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">AR</div>
+        <div>
+          <div style="font-weight:700">عبدالرحمن محمد</div>
+          <div style="font-size:12px;color:var(--muted)">مطور واجهات / مصمم تجربة المستخدم</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about" class="active">نبذة</a>
+        <a href="#projects">المشاريع</a>
+        <a href="#skills">المهارات</a>
+        <a href="#contact">تواصل</a>
+        <a class="btn ghost" id="download-cv">تحميل السيرة</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-left">
+          <h1 class="fade-up">أهلاً — أنا عبدالرحمن، أصنع واجهات جميلة وسريعة</h1>
+          <p class="fade-up">متخصص في بناء مواقع متجاوبة بصياغة عربية واضحة وتجربة مستخدم سلسة. أحب تبسيط التعقيد وتحويل الأفكار إلى واجهات عملية.</p>
+          <div class="cta-row fade-up">
+            <button class="btn" id="hireBtn">أريد توظيفك</button>
+            <button class="btn ghost" id="portfolioBtn">عرض الأعمال</button>
+          </div>
+          <div style="margin-top:18px;color:var(--muted)">موقع جاهز للعرض — HTML + CSS + JS (واجهة أمامية فقط)</div>
+        </div>
+
+        <aside class="profile-card fade-up">
+          <div style="display:flex;gap:12px;align-items:center">
+            <div class="avatar">
+              <img src="://..com/--94ddf0286df2?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=abcd" alt="avatar">
+            </div>
+            <div>
+              <div class="name">عبدالرحمن محمد</div>
+              <div class="role">Front-end Developer</div>
+              <div style="margin-top:8px;color:var(--muted);font-size:13px">مصر • متاح للعمل الحر</div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;display:flex;gap:8px;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-size:12px;color:var(--muted)">خبرة</div>
+              <div style="font-weight:700">2+ سنوات</div>
+            </div>
+            <div>
+              <div style="font-size:12px;color:var(--muted)">البريد</div>
+              <div style="font-weight:700">abdelrahman.moh.rag@gmail.com</div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="about" class="fade-up">
+        <div class="section-title"><h2>نبذة عني</h2></div>
+        <div style="background:var(--card);padding:18px;border-radius:12px;border:1px solid var(--glass-border)">
+          <p style="margin:0;color:var(--muted)">أنا مطور واجهات أمامية أعمل على تصميم وتطوير واجهات مواقع احترافية. أستخدم HTML، CSS (Flexbox و Grid)، JavaScript، وأحيانًا React لتطبيقات تفاعلية. أحب التعلم والعمل على مشاريع تعرض نتائج سريعة وقابلة للتطوير.</p>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="section-title"><h2>المشاريع</h2><div style="color:var(--muted)">نماذج عملية من أعمالي</div></div>
+        <div class="grid projects">
+          <article class="proj fade-up">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=abcd" alt="Project 1">
+            <div style="font-weight:700">واجهة متجر إلكتروني</div>
+            <div style="color:var(--muted);font-size:13px">تصميم سريع وواجهة دفع وتجربة مستخدم بسيطة.</div>
+            <div class="meta">
+              <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span></div>
+              <button class="btn ghost" onclick="openModal('متجر إلكتروني','هذا مشروع توضيحي لواجهة متجر إلكتروني.')">عرض</button>
+            </div>
+          </article>
+
+          <article class="proj fade-up">
+            <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=abcd" alt="Project 2">
+            <div style="font-weight:700">منصة تعليمية</div>
+            <div style="color:var(--muted);font-size:13px">نظام عرض دورات وتسجيل وواجهة مدرب بسيطة.</div>
+            <div class="meta">
+              <div class="tags"><span class="tag">Responsive</span><span class="tag">Accessibility</span></div>
+              <button class="btn ghost" onclick="openModal('منصة تدريبية','واجهة عرض الكورسات والتسجيل.')">عرض</button>
+            </div>
+          </article>
+
+          <article class="proj fade-up">
+            <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=abcd" alt="Project 3">
+            <div style="font-weight:700">موقع شخصي (هذا القالب)</div>
+            <div style="color:var(--muted);font-size:13px">قالب موقع شخصي احترافي قابل للتخصيص بالعربية.</div>
+            <div class="meta">
+              <div class="tags"><span class="tag">RTL</span><span class="tag">Portfolio</span></div>
+              <button class="btn ghost" onclick="openModal('موقع شخصي','القالب الكامل للعرض والتعديل.')">عرض</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills">
+        <div class="section-title"><h2>المهارات</h2><div style="color:var(--muted)">التقنيات والأدوات التي أستخدمها</div></div>
+        <div class="skills">
+          <div class="skill">HTML</div>
+          <div class="skill">CSS / Flex & Grid</div>
+          <div class="skill">JavaScript (Vanilla)</div>
+          <div class="skill">React (أساسي)</div>
+          <div class="skill">Git</div>
+          <div class="skill">Figma</div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="section-title"><h2>تواصل معي</h2><div style="color:var(--muted)">تقدر تبعت رسالة وسأرد خلال 24-48 ساعة (لا يوجد باك‌اند هنا)</div></div>
+
+        <div class="contact-grid">
+          <div class="form profile-card">
+            <label>الاسم</label>
+            <input id="name" placeholder="اسمك">
+            <label>البريد</label>
+            <input id="email" placeholder="example@mail.com">
+            <label>الرسالة</label>
+            <textarea id="message" rows="5" placeholder="اكتب رسالتك هنا"></textarea>
+            <button class="btn send" onclick="sendMessage()">إرسال</button>
+            <div id="formStatus" style="margin-top:10px;color:var(--muted);font-size:13px"></div>
+          </div>
+
+          <aside class="profile-card">
+            <h3 style="margin:0 0 8px">معلومات التواصل</h3>
+            <div style="color:var(--muted);margin-bottom:8px">تواصل عبر البريد أو الواتساب للمهام العاجلة.</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div><strong>البريد:</strong> abdelrahman.moh.rag@gmail.com</div>
+              <div><strong>واتساب:</strong> 010-1234-5678</div>
+              <div><strong>موقع GitHub:</strong> github.com/username</div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+        <div>© 2025 عبدالرحمن. كل الحقوق محفوظة.</div>
+        <div style="color:var(--muted)">صمم ومطوَّر ب‍ـ HTML / CSS / JS</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" style="position:fixed;inset:0;display:none;place-items:center;background:rgba(2,6,23,0.6);padding:24px">
+    <div id="modalCard" style="max-width:720px;width:100%;background:var(--card);padding:18px;border-radius:12px;border:1px solid var(--glass-border)">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div id="modalTitle" style="font-weight:700"></div>
+        <button onclick="closeModal()" style="background:transparent;border:none;color:var(--muted);cursor:pointer;font-size:18px">✕</button>
+      </div>
+      <div id="modalBody" style="margin-top:12px;color:var(--muted)"></div>
+    </div>
+  </div>
+
+  <script>
+    // small interactions
+    document.addEventListener('DOMContentLoaded',()=>{
+      document.querySelectorAll('nav a').forEach(a=>{
+        a.addEventListener('click',e=>{
+          document.querySelectorAll('nav a').forEach(x=>x.classList.remove('active'))
+          a.classList.add('active')
+        })
+      })
+
+      // simple fade-in
+      document.querySelectorAll('.fade-up').forEach((el,i)=>{ el.style.animationDelay=(i*80)+'ms'; })
+
+      document.getElementById('portfolioBtn').addEventListener('click',()=>{ location.href='#projects' })
+      document.getElementById('hireBtn').addEventListener('click',()=>{ location.href='#contact' })
+
+      document.getElementById('download-cv').addEventListener('click',()=>{
+        // demo download (no real CV provided) — you can replace link with a real file
+        const a=document.createElement('a'); a.href='data:text/plain;charset=utf-8,'+encodeURIComponent('سيرة ذاتية - اسمك هنا'); a.download='CV-Abdelrahman.txt'; a.click();
+      })
+    })
+
+    function openModal(title,body){
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').textContent = body;
+      document.getElementById('modal').style.display='grid';
+    }
+    function closeModal(){ document.getElementById('modal').style.display='none'; }
+
+    function sendMessage(){
+      const name=document.getElementById('name').value.trim();
+      const email=document.getElementById('email').value.trim();
+      const msg=document.getElementById('message').value.trim();
+      const status=document.getElementById('formStatus');
+      if(!name || !email || !msg){ status.textContent='من فضلك املأ كل الحقول.'; return; }
+      // since there's no backend, we open mailto as a fallback
+      const subject=encodeURIComponent('رسالة من موقعك الشخصي — '+name);
+      const body=encodeURIComponent(msg+'\n\nالبريد: '+email);
+      window.location.href = `mailto:abdelrahman.moh.rag@gmail.com?subject=${subject}&body=${body}`;
+      status.textContent='تم فتح عميل البريد لإرسال الرسالة. (لا يوجد باك-إند مرفق)';
+    }
+  </script>
+</body>
+</html>
